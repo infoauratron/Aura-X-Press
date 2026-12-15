@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 
@@ -25,7 +26,11 @@ object WhatsAppOtp {
     private const val TAG = "EduWandOtp"
     @Volatile private var handshakeId: String? = null
 
+    // The SDK uses Java 8 function types that exist only from Android 7.0 (API 24)
+    private val supported get() = Build.VERSION.SDK_INT >= 24
+
     fun start(context: Context) {
+        if (!supported) return
         try {
             val handler = WhatsAppOtpHandler()
             if (!handler.isWhatsAppInstalled(context)) return
@@ -36,6 +41,7 @@ object WhatsAppOtp {
     }
 
     fun handle(intent: Intent) {
+        if (!supported) return
         val expected = handshakeId ?: return
         try {
             WhatsAppOtpIncomingIntentHandler().processOtpCode(

@@ -6,7 +6,8 @@ WhatsApp OTP autofill, class-display (TV) mode and CSV import/export.
 
 ## Get the APK
 **[Releases → "EduWand app - build N"](../../releases/latest)** → download `EduWand-1.0.N-test.apk` on the phone → open it →
-allow *Install unknown apps* once → **Install**. Works on Android 8.0 and newer.
+allow *Install unknown apps* once → **Install**. Works on Android 5.0 and newer (phones, tablets, Android TV boxes).
+On old devices, update **Android System WebView** from the Play Store if the app opens to a blank page.
 
 First start asks for the school server address, for example `http://192.168.1.50:8080`
 (the EduWand school server must be running - it is not in this repo).

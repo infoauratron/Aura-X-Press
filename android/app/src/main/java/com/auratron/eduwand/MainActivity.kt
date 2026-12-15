@@ -3,6 +3,7 @@ package com.auratron.eduwand
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import android.webkit.ValueCallback
@@ -55,19 +56,22 @@ class MainActivity : AppCompatActivity() {
         web.addJavascriptInterface(NativeBridge(this), "EduWandNative")
 
         web.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                val url = request.url
-                if (url.scheme == "file") return false
-                val srv = serverUrl()?.let { Uri.parse(it) }
-                if (srv != null && url.host == srv.host && url.port == srv.port) return false
-                // Anything else (e.g. a hub's own page http://<hub-ip>/teacher) opens in the browser,
-                // so the native bridge is only ever available to the school server's pages.
-                try { startActivity(Intent(Intent.ACTION_VIEW, url)) } catch (_: Exception) { }
-                return true
-            }
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
+                keepInApp(request.url)
+
+            // Android 5 and 6 call this older version instead
+            @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
+            override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean =
+                keepInApp(Uri.parse(url))
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
-                if (request.isForMainFrame) view.loadUrl("file:///android_asset/offline.html")
+                if (request.isForMainFrame) view.loadUrl(OFFLINE_PAGE)
+            }
+
+            // Android 5 calls this older version instead
+            @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
+            override fun onReceivedError(view: WebView, errorCode: Int, description: String?, failingUrl: String?) {
+                if (Build.VERSION.SDK_INT < 23) view.loadUrl(OFFLINE_PAGE)
             }
         }
 
@@ -97,6 +101,16 @@ class MainActivity : AppCompatActivity() {
         })
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState) else openStart()
+    }
+
+    /** true = the link opens outside the app. Only the school server's pages stay inside the app,
+     *  so the native bridge is never available to other sites (e.g. a hub's own page opens in the browser). */
+    private fun keepInApp(url: Uri): Boolean {
+        if (url.scheme == "file") return false
+        val srv = serverUrl()?.let { Uri.parse(it) }
+        if (srv != null && url.host == srv.host && url.port == srv.port) return false
+        try { startActivity(Intent(Intent.ACTION_VIEW, url)) } catch (_: Exception) { }
+        return true
     }
 
     fun serverUrl(): String? {
@@ -139,6 +153,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
+        const val OFFLINE_PAGE = "file:///android_asset/offline.html"
         @Volatile var current: WeakReference<MainActivity>? = null
         @Volatile var pendingOtp: String? = null
 

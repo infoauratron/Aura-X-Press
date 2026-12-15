@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.auratron.eduwand"   // must match "package_name" in the WhatsApp OTP template
-        minSdk = 26                              // Android 8.0+
+        minSdk = 21                              // Android 5.0+ (old phones and TV boxes too)
         targetSdk = 35
         // GitHub builds number themselves (build 7 -> versionCode 7, "1.0.7") so a newer APK installs over an older one
         val build = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
@@ -29,13 +29,15 @@ android {
     // Test builds on GitHub: one fixed test key kept between builds, so a new test APK installs over the old one.
     val testStore = System.getenv("TEST_KEYSTORE_FILE")
     signingConfigs {
-        if (!testStore.isNullOrBlank()) {
-            getByName("debug") {
+        getByName("debug") {
+            if (!testStore.isNullOrBlank()) {
                 storeFile = file(testStore)
                 storePassword = "android"
                 keyAlias = "eduwandtest"
                 keyPassword = "android"
             }
+            enableV1Signing = true      // v1 = what Android 5 and 6 can read
+            enableV2Signing = true
         }
         if (!releaseStore.isNullOrBlank()) {
             create("release") {
@@ -43,6 +45,8 @@ android {
                 storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("RELEASE_KEY_ALIAS")
                 keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+                enableV1Signing = true
+                enableV2Signing = true
             }
         }
     }
