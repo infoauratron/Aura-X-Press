@@ -13,6 +13,11 @@ EduWand server inside the app and adds what a browser cannot do:
 The easiest way: GitHub builds it automatically on every change - download it from the repo's **Releases** page
 (see the README at the top of the repo).
 
+The `-test.apk` builds all use one test key that GitHub keeps between builds, so a newer test APK installs over
+the older one. If nothing is built for 7 days GitHub forgets that key and the next build gets a new one: then
+Android says *"App not installed"* - uninstall the old EduWand app once and install the new one.
+The real release key (see the repo README) does not have this problem.
+
 ## Build the APK on a PC instead (about 10 minutes)
 1. Install **Android Studio** (2025.1 or newer).
 2. *File → Open* → choose this `android` folder. Wait for "Gradle sync" to finish (first time downloads ~1 GB).
