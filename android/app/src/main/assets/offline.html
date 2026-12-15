@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduWand - offline</title>
+<style>
+  body{margin:0;min-height:100vh;font-family:system-ui,Roboto,"Noto Sans",sans-serif;background:#f5f6fb;color:#151827;display:grid;place-items:center;padding:1.2rem;text-align:center}
+  .box{max-width:420px} .ico{font-size:3rem} h1{font-size:1.35rem;margin:.6rem 0} p{color:#73788c;line-height:1.5}
+  button{font:inherit;font-weight:750;padding:.85rem 1.2rem;border:0;border-radius:12px;margin:.3rem;min-width:9rem}
+  .pri{background:#3b38c9;color:#fff} .gh{background:#e7e8f3;color:#151827}
+</style></head>
+<body><div class="box">
+  <div class="ico">📶</div>
+  <h1>Cannot reach the school server</h1>
+  <p id="m">Check that this device is on the school Wi-Fi (or has internet for a cloud server), then try again.</p>
+  <button class="pri" onclick="retry()">Try again</button>
+  <button class="gh" onclick="window.EduWandNative && EduWandNative.changeServer()">Change server</button>
+</div>
+<script>
+  var s = window.EduWandNative ? EduWandNative.getServerUrl() : '';
+  if (s) document.getElementById('m').textContent = 'Server: ' + s + '. Check that this device is on the school Wi-Fi, then try again.';
+  function retry() { if (s) location.href = s + '/app/'; else if (window.EduWandNative) EduWandNative.changeServer(); }
+  setTimeout(retry, 15000);
+</script></body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduWand - connect</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:system-ui,Roboto,"Noto Sans",sans-serif;background:#f5f6fb;color:#151827;display:grid;place-items:start center;padding:12vh 1.2rem 2rem}
+  .box{width:100%;max-width:420px} .logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#5b57f0,#f97316);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.4rem}
+  h1{font-size:1.5rem;margin:1rem 0 .3rem} p{color:#73788c;margin:.2rem 0 1rem;line-height:1.45}
+  label{display:block;font-weight:650;font-size:.85rem;margin:.8rem 0 .35rem}
+  input{width:100%;font:inherit;font-size:1.1rem;padding:.8rem;border:1px solid #d6d9e6;border-radius:12px;background:#fff}
+  button{width:100%;margin-top:1rem;font:inherit;font-weight:750;font-size:1.05rem;padding:.9rem;border:0;border-radius:12px;background:#3b38c9;color:#fff}
+  button:disabled{opacity:.5} .err{color:#c62828;margin-top:.8rem;font-size:.9rem} .tip{background:#eef2ff;color:#312e81;border-radius:12px;padding:.8rem;font-size:.86rem;margin-top:1.2rem;line-height:1.45}
+</style></head>
+<body><div class="box">
+  <div class="logo">E</div>
+  <h1>Connect to your school</h1>
+  <p>Enter the address of your school's EduWand server. You only do this once.</p>
+  <form id="f">
+    <label for="u">School server address</label>
+    <input id="u" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="192.168.1.50:8080" required>
+    <button id="b">Connect</button>
+    <div class="err" id="e"></div>
+  </form>
+  <div class="tip">Ask the school office or IT teacher for the address. On the school network it usually looks like <b>192.168.1.50:8080</b>; a cloud server looks like <b>https://eduwand.myschool.in</b>.</div>
+</div>
+<script>
+  var f = document.getElementById('f'), b = document.getElementById('b'), e = document.getElementById('e');
+  try { var cur = window.EduWandNative && EduWandNative.getServerUrl(); if (cur) document.getElementById('u').value = cur; } catch (x) {}
+  window.onConnectResult = function (ok, msg) { b.disabled = false; b.textContent = 'Connect'; e.textContent = ok ? '' : msg; };
+  f.onsubmit = function (ev) {
+    ev.preventDefault(); e.textContent = ''; b.disabled = true; b.textContent = 'Connecting…';
+    if (window.EduWandNative) EduWandNative.connectServer(document.getElementById('u').value);
+    else { b.disabled = false; e.textContent = 'Open this page inside the EduWand app.'; }
+  };
+</script></body></html>
