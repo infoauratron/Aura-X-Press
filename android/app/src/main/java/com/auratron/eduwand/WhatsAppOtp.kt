@@ -7,9 +7,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 
-// Meta's WhatsApp OTP Android SDK (com.whatsapp.otp:whatsapp-otp-android-sdk).
-// If Android Studio marks these two imports red, put the cursor on WhatsAppOtpHandler below and press
-// Alt+Enter -> Import: the SDK's package name is then filled in automatically.
+// Meta's WhatsApp OTP Android SDK 1.0.0 (com.whatsapp.otp:whatsapp-otp-android-sdk, Maven Central).
+// Package and method signatures checked against the SDK in the GitHub build (Dec 2026).
 import com.whatsapp.otp.android.sdk.WhatsAppOtpHandler
 import com.whatsapp.otp.android.sdk.WhatsAppOtpIncomingIntentHandler
 

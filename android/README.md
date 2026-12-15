@@ -9,14 +9,16 @@ EduWand server inside the app and adds what a browser cannot do:
 - CSV import from the phone and CSV export to *Downloads/EduWand*
 - also installs on **Android TV** (shows in the TV launcher)
 
-## Build the APK (about 10 minutes)
+## Get the APK
+The easiest way: GitHub builds it automatically on every change - download it from the repo's **Releases** page
+(see the README at the top of the repo).
+
+## Build the APK on a PC instead (about 10 minutes)
 1. Install **Android Studio** (2025.1 or newer).
 2. *File → Open* → choose this `android` folder. Wait for "Gradle sync" to finish (first time downloads ~1 GB).
    If Android Studio offers to upgrade the Android Gradle Plugin, accept.
-3. If `WhatsAppOtp.kt` shows the two `import com.whatsapp.otp...` lines in red: click on `WhatsAppOtpHandler`,
-   press **Alt+Enter → Import**, same for `WhatsAppOtpIncomingIntentHandler`.
-4. Test APK: *Build → Build App Bundle(s) / APK(s) → Build APK(s)* → `app/build/outputs/apk/debug/app-debug.apk`.
-5. Release APK for schools: *Build → Generate Signed App Bundle or APK → APK* → create a keystore
+3. Test APK: *Build → Build App Bundle(s) / APK(s) → Build APK(s)* → `app/build/outputs/apk/debug/app-debug.apk`.
+4. Release APK for schools: *Build → Generate Signed App Bundle or APK → APK* → create a keystore
    (`eduwand-release.jks`, alias `eduwand`) → **keep the keystore and passwords safe**: every update must be
    signed with the same key, and WhatsApp autofill is bound to it.
 
