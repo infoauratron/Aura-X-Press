@@ -37,12 +37,26 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      # Same test-signing key for every build, so a new test APK installs over the old one
-      - name: Keep the test signing key between builds
+      # Same test-signing key for every build, so a new test APK installs over the old one.
+      # (GitHub drops a cache after 7 days without builds; then a new key is made and phones must uninstall once.)
+      - name: Restore the test signing key
         uses: actions/cache@v4
         with:
-          path: ~/.android/debug.keystore
-          key: eduwand-debug-keystore-v1
+          path: ~/eduwand-test-key
+          key: eduwand-test-key-v2
+
+      - name: Make the test signing key (first build only)
+        run: |
+          mkdir -p ~/eduwand-test-key
+          KS=~/eduwand-test-key/test.keystore
+          if [ -f "$KS" ]; then echo "Reusing saved test key" | tee keyinfo.txt
+          else
+            keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias eduwandtest \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=EduWand Test, O=Auratron Technologies, C=IN"
+            echo "NEW test key made" | tee keyinfo.txt
+          fi
+          keytool -list -v -keystore "$KS" -storepass android | grep 'SHA256:' | tee -a keyinfo.txt
+          echo "TEST_KEYSTORE_FILE=$KS" >> "$GITHUB_ENV"
 
       - name: Prepare release signing key (only if the RELEASE_* secrets are set)
         if: env.HAS_RELEASE_KEY == 'true'
@@ -121,6 +135,7 @@ jobs:
         run: |
           mkdir -p /tmp/pub
           cp build.log /tmp/pub/ 2>/dev/null || echo "no build log" > /tmp/pub/build.log
+          cp keyinfo.txt /tmp/pub/ 2>/dev/null || true
           cp out/*.apk /tmp/pub/ 2>/dev/null || true
           echo "status=${JOB_STATUS} build=${BUILD_NO} commit=${GITHUB_SHA}" > /tmp/pub/status.txt
           cd /tmp/pub

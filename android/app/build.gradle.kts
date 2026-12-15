@@ -26,7 +26,17 @@ android {
     // Release signing: only when the 4 RELEASE_* values are given (GitHub secrets, see README).
     // Android Studio's "Generate Signed APK" does not need this.
     val releaseStore = System.getenv("RELEASE_KEYSTORE_FILE")
+    // Test builds on GitHub: one fixed test key kept between builds, so a new test APK installs over the old one.
+    val testStore = System.getenv("TEST_KEYSTORE_FILE")
     signingConfigs {
+        if (!testStore.isNullOrBlank()) {
+            getByName("debug") {
+                storeFile = file(testStore)
+                storePassword = "android"
+                keyAlias = "eduwandtest"
+                keyPassword = "android"
+            }
+        }
         if (!releaseStore.isNullOrBlank()) {
             create("release") {
                 storeFile = file(releaseStore)
