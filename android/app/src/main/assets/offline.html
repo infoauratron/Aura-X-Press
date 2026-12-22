@@ -1,22 +1,48 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EduWand - offline</title>
+<title>Aura-X-Press - offline</title>
 <style>
-  body{margin:0;min-height:100vh;font-family:system-ui,Roboto,"Noto Sans",sans-serif;background:#f5f6fb;color:#151827;display:grid;place-items:center;padding:1.2rem;text-align:center}
-  .box{max-width:420px} .ico{font-size:3rem} h1{font-size:1.35rem;margin:.6rem 0} p{color:#73788c;line-height:1.5}
-  button{font:inherit;font-weight:750;padding:.85rem 1.2rem;border:0;border-radius:12px;margin:.3rem;min-width:9rem}
-  .pri{background:#3b38c9;color:#fff} .gh{background:#e7e8f3;color:#151827}
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:system-ui,Roboto,"Noto Sans",sans-serif;background:#f5f6fb;color:#151827;padding:9vh 1.2rem 2rem}
+  .box{width:100%;max-width:440px;margin:0 auto} .logo{width:60px;height:60px;display:block}
+  h1{font-size:1.5rem;margin:1rem 0 .3rem} p{color:#73788c;margin:.2rem 0 1rem;line-height:1.45}
+  label{display:block;font-weight:650;font-size:.85rem;margin:.8rem 0 .35rem}
+  input{width:100%;font:inherit;font-size:1.1rem;padding:.8rem;border:1px solid #d6d9e6;border-radius:12px;background:#fff}
+  button{width:100%;margin-top:.7rem;font:inherit;font-weight:750;font-size:1.05rem;padding:.9rem;border:0;border-radius:12px;background:#3b38c9;color:#fff}
+  button:disabled{opacity:.5} .gh{background:#e7e8f3;color:#151827} .err{color:#c62828;margin-top:.8rem;font-size:.9rem}
+  .tip{background:#eef2ff;color:#312e81;border-radius:12px;padding:.8rem;font-size:.86rem;margin-top:1.2rem;line-height:1.5}
+  .srv{background:#fff;color:#151827;border:2px solid #86efac;text-align:left} .srv small{display:block;color:#73788c;font-weight:500;font-size:.8rem}
 </style></head>
 <body><div class="box">
-  <div class="ico">📶</div>
+  <img class="logo" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggMTA4Ij48cmVjdCB3aWR0aD0iMTA4IiBoZWlnaHQ9IjEwOCIgcng9IjI2IiBmaWxsPSIjM2IzOGM5Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzAsNzhMNDgsMzBoMTBsMTgsNDhoLTEwbC0zLjYsLTEwaC0xOC44bC0zLjYsMTB6TTQ2LjYsNTloMTIuOGwtNi40LC0xOC40eiIvPjxwYXRoIGZpbGw9IiNmZGJhNzQiIGQ9Ik03MywyN2wzLjYsMy42bDMuNiwtMy42bDMuMiwzLjJsLTMuNiwzLjZsMy42LDMuNmwtMy4yLDMuMmwtMy42LC0zLjZsLTMuNiwzLjZsLTMuMiwtMy4ybDMuNiwtMy42bC0zLjYsLTMuNnoiLz48L3N2Zz4K">
   <h1>Cannot reach the school server</h1>
-  <p id="m">Check that this device is on the school Wi-Fi (or has internet for a cloud server), then try again.</p>
-  <button class="pri" onclick="retry()">Try again</button>
-  <button class="gh" onclick="window.EduWandNative && EduWandNative.changeServer()">Change server</button>
+  <p id="m">Check that this device is on the school Wi-Fi (or has internet for a cloud server).</p>
+  <button onclick="retry()">Try again</button>
+  <button id="find" class="gh">Find my school</button>
+  <div id="list" class="err" style="color:#73788c"></div>
+  <button class="gh" onclick="window.EduWandNative && EduWandNative.changeServer()">Type another address</button>
 </div>
 <script>
   var s = window.EduWandNative ? EduWandNative.getServerUrl() : '';
-  if (s) document.getElementById('m').textContent = 'Server: ' + s + '. Check that this device is on the school Wi-Fi, then try again.';
+  if (s) document.getElementById('m').textContent = 'Server: ' + s + '. Check that this device is on the school Wi-Fi. If the server got a new address, tap "Find my school".';
   function retry() { if (s) location.href = s + '/app/'; else if (window.EduWandNative) EduWandNative.changeServer(); }
-  setTimeout(retry, 15000);
+  window.onConnectResult = function (ok, msg) { if (!ok) document.getElementById('list').textContent = msg; };
+  setTimeout(retry, 20000);
+  function find() {
+    var l = document.getElementById('list'), fb = document.getElementById('find');
+    if (!window.EduWandNative || !EduWandNative.findServers) { l.textContent = ''; return; }
+    fb.disabled = true; fb.textContent = 'Looking for your school…'; l.innerHTML = '';
+    EduWandNative.findServers();
+  }
+  window.onServersFound = function (list) {
+    var l = document.getElementById('list'), fb = document.getElementById('find');
+    fb.disabled = false; fb.textContent = 'Find my school again'; l.innerHTML = '';
+    list.forEach(function (s) {
+      var b = document.createElement('button'), n = document.createElement('small');
+      b.className = 'srv'; b.appendChild(document.createTextNode(s.name || 'Aura-X-Press server')); n.textContent = s.url + ' - tap to connect'; b.appendChild(n);
+      b.onclick = function () { b.disabled = true; EduWandNative.connectServer(s.url); };
+      l.appendChild(b);
+    });
+    if (!list.length) l.textContent = 'No school server found on this Wi-Fi. Is this phone on the school Wi-Fi (not mobile data)? Is the server switched on?';
+  };
+  document.getElementById('find').onclick = find;
 </script></body></html>

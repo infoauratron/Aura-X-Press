@@ -12,16 +12,19 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import java.lang.ref.WeakReference
 
 /**
- * EduWand app = the school server's web app inside a WebView, plus what a browser cannot do:
+ * Aura-X-Press app = the school server's web app inside a WebView, plus what a browser cannot do:
  *  - WhatsApp OTP one-tap / zero-tap autofill (see WhatsAppOtp.kt)
  *  - remembering the school server address (assets/setup.html on first start)
  *  - class-display mode on a TV / projector phone (screen stays on, full screen)
@@ -43,7 +46,16 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         current = WeakReference(this)
         web = WebView(this)
-        setContentView(web)
+        // Android 15+ draws apps behind the status and navigation bars: keep the page (and the keyboard) clear of them
+        val root = FrameLayout(this)
+        root.setBackgroundColor(ContextCompat.getColor(this, R.color.brand_dark))
+        root.addView(web)
+        setContentView(root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, ins ->
+            val b = ins.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
+            v.setPadding(b.left, b.top, b.right, b.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
 
         with(web.settings) {

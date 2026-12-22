@@ -1,12 +1,12 @@
-# EduWand Android app (APK)
+# Aura-X-Press Android app (APK)
 
 One app for **teachers, management, parents and the class display**. It opens your school's
-EduWand server inside the app and adds what a browser cannot do:
+Aura-X-Press server inside the app and adds what a browser cannot do:
 
 - **WhatsApp OTP that fills itself in** (zero-tap / one-tap, Meta's official OTP SDK)
 - remembers the **school server address** (asked once on first start)
 - **class-display mode** on a TV box, smart board or projector phone (screen stays on, full screen)
-- CSV import from the phone and CSV export to *Downloads/EduWand*
+- CSV import from the phone and CSV export to *Downloads/Aura-X-Press*
 - also installs on **Android TV** (shows in the TV launcher)
 
 ## Get the APK
@@ -15,7 +15,7 @@ The easiest way: GitHub builds it automatically on every change - download it fr
 
 The `-test.apk` builds all use one test key that GitHub keeps between builds, so a newer test APK installs over
 the older one. If nothing is built for 7 days GitHub forgets that key and the next build gets a new one: then
-Android says *"App not installed"* - uninstall the old EduWand app once and install the new one.
+Android says *"App not installed"* - uninstall the old Aura-X-Press app once and install the new one.
 The real release key (see the repo README) does not have this problem.
 
 ## Build the APK on a PC instead (about 10 minutes)
@@ -24,17 +24,17 @@ The real release key (see the repo README) does not have this problem.
    If Android Studio offers to upgrade the Android Gradle Plugin, accept.
 3. Test APK: *Build → Build App Bundle(s) / APK(s) → Build APK(s)* → `app/build/outputs/apk/debug/app-debug.apk`.
 4. Release APK for schools: *Build → Generate Signed App Bundle or APK → APK* → create a keystore
-   (`eduwand-release.jks`, alias `eduwand`) → **keep the keystore and passwords safe**: every update must be
+   (`auraxpress-release.jks`, alias `auraxpress`) → **keep the keystore and passwords safe**: every update must be
    signed with the same key, and WhatsApp autofill is bound to it.
 
 Optional: pre-fill your server so schools never type it - in `app/build.gradle.kts` set
-`buildConfigField("String", "DEFAULT_SERVER", "\"https://eduwand.yourschool.in\"")`.
+`buildConfigField("String", "DEFAULT_SERVER", "\"https://auraxpress.yourschool.in\"")`.
 
 ## WhatsApp autofill (after you have the release keystore)
-1. Get the app's 11-character signature hash: `sh whatsapp_signature_hash.sh eduwand-release.jks eduwand`
-2. In Meta WhatsApp Manager create an **AUTHENTICATION** template (e.g. `eduwand_login_otp`) with an
+1. Get the app's 11-character signature hash: `sh whatsapp_signature_hash.sh auraxpress-release.jks auraxpress`
+2. In Meta WhatsApp Manager create an **AUTHENTICATION** template (e.g. `auraxpress_login_otp`) with an
    OTP button of type **zero_tap** (it falls back to one-tap / copy-code automatically), with
-   `package_name` = `com.auratron.eduwand` and `signature_hash` = the value from step 1.
+   `package_name` = `com.auratron.auraxpress` and `signature_hash` = the value from step 1.
 3. Put the template name, phone-number ID and access token in the server's `config.json`
    and set `"otp_mode": "whatsapp"` (see the main README).
 

@@ -1,4 +1,4 @@
-# Builds the EduWand Android app on GitHub's machines - no Android Studio needed.
+# Builds the Aura-X-Press Android app on GitHub's machines - no Android Studio needed.
 # Runs on every push to main that changes android/, or by hand: Actions -> Build APK -> Run workflow.
 # Result: the APK on the Releases page (tag "apk-latest") and in the run's Artifacts.
 name: Build APK
@@ -42,17 +42,17 @@ jobs:
       - name: Restore the test signing key
         uses: actions/cache@v4
         with:
-          path: ~/eduwand-test-key
-          key: eduwand-test-key-v2
+          path: ~/auraxpress-test-key
+          key: auraxpress-test-key-v1
 
       - name: Make the test signing key (first build only)
         run: |
-          mkdir -p ~/eduwand-test-key
-          KS=~/eduwand-test-key/test.keystore
+          mkdir -p ~/auraxpress-test-key
+          KS=~/auraxpress-test-key/test.keystore
           if [ -f "$KS" ]; then echo "Reusing saved test key" | tee keyinfo.txt
           else
-            keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias eduwandtest \
-              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=EduWand Test, O=Auratron Technologies, C=IN"
+            keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias auraxpresstest \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Aura-X-Press Test, O=Auratron Technologies, C=IN"
             echo "NEW test key made" | tee keyinfo.txt
           fi
           keytool -list -v -keystore "$KS" -storepass android | grep 'SHA256:' | tee -a keyinfo.txt
@@ -98,9 +98,9 @@ jobs:
       - name: Collect APKs
         run: |
           mkdir -p out
-          cp android/app/build/outputs/apk/debug/app-debug.apk "out/EduWand-1.0.${BUILD_NO}-test.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "out/AuraXPress-2.0.${BUILD_NO}-test.apk"
           if [ -f android/app/build/outputs/apk/release/app-release.apk ]; then
-            cp android/app/build/outputs/apk/release/app-release.apk "out/EduWand-1.0.${BUILD_NO}.apk"
+            cp android/app/build/outputs/apk/release/app-release.apk "out/AuraXPress-2.0.${BUILD_NO}.apk"
           fi
           ls -la out
 
@@ -117,7 +117,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: EduWand-APK-${{ github.run_number }}
+          name: AuraXPress-APK-${{ github.run_number }}
           path: out/*.apk
 
       - name: Publish on the Releases page
@@ -125,7 +125,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat > notes.md <<EOF
-          **EduWand app, build ${BUILD_NO}** (commit ${GITHUB_SHA::7})
+          **Aura-X-Press app, build ${BUILD_NO}** (commit ${GITHUB_SHA::7})
 
           Download the \`.apk\` below on the Android phone or TV box and open it. Android asks once to
           *allow installing apps from this source* - allow it, then tap **Install**.
@@ -135,7 +135,7 @@ jobs:
           EOF
           gh release delete apk-latest --yes --cleanup-tag || true
           gh release create apk-latest out/*.apk --target "$GITHUB_SHA" \
-            --title "EduWand app - build ${BUILD_NO}" --notes-file notes.md --latest
+            --title "Aura-X-Press app - build ${BUILD_NO}" --notes-file notes.md --latest
 
       # A copy of the APK + build log on branch "apk-builds" (handy for tools that cannot open Actions)
       - name: Save APK and build log to the apk-builds branch
@@ -152,5 +152,5 @@ jobs:
           cd /tmp/pub
           git init -q -b apk-builds
           git add -A
-          git -c user.name="EduWand build" -c user.email="build@users.noreply.github.com" commit -q -m "Build ${BUILD_NO}: ${JOB_STATUS}"
+          git -c user.name="Aura-X-Press build" -c user.email="build@users.noreply.github.com" commit -q -m "Build ${BUILD_NO}: ${JOB_STATUS}"
           git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apk-builds

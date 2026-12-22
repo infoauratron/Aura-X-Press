@@ -10,13 +10,13 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.auratron.eduwand"   // must match "package_name" in the WhatsApp OTP template
+        applicationId = "com.auratron.auraxpress"   // the app's permanent ID (Play Store); must match "package_name" in the WhatsApp OTP template
         minSdk = 21                              // Android 5.0+ (old phones and TV boxes too)
         targetSdk = 35
-        // GitHub builds number themselves (build 7 -> versionCode 7, "1.0.7") so a newer APK installs over an older one
+        // GitHub builds number themselves (build 7 -> versionCode 7, "2.0.7") so a newer APK installs over an older one
         val build = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
         versionCode = build
-        versionName = "1.0.$build"
+        versionName = "2.0.$build"
         // Optional: pre-fill the school server address (empty = ask on first start)
         buildConfigField("String", "DEFAULT_SERVER", "\"\"")
     }
@@ -33,7 +33,7 @@ android {
             if (!testStore.isNullOrBlank()) {
                 storeFile = file(testStore)
                 storePassword = "android"
-                keyAlias = "eduwandtest"
+                keyAlias = "auraxpresstest"
                 keyPassword = "android"
             }
             enableV1Signing = true      // v1 = what Android 5 and 6 can read

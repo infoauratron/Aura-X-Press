@@ -17,13 +17,13 @@ import com.whatsapp.otp.android.sdk.WhatsAppOtpIncomingIntentHandler
  * WhatsApp login codes that fill themselves in:
  *  1. Before the server sends the code, the app does a "handshake" with WhatsApp (start()).
  *  2. The server sends an approved AUTHENTICATION template with a zero-tap / one-tap button
- *     whose package_name = com.auratron.eduwand and signature_hash = this app's 11-character hash.
+ *     whose package_name = com.auratron.auraxpress and signature_hash = this app's 11-character hash.
  *  3. WhatsApp hands the code to OtpCodeReceiver (zero-tap) or OtpCodeActivity (one-tap),
  *     which pass it to the web page (window.EduWandOnOtp) - the login continues by itself.
  * Without WhatsApp on the phone, or on iPhone/laptop, the teacher simply types the code.
  */
 object WhatsAppOtp {
-    private const val TAG = "EduWandOtp"
+    private const val TAG = "AuraXPressOtp"
     @Volatile private var handshakeId: String? = null
 
     // The SDK uses Java 8 function types that exist only from Android 7.0 (API 24)

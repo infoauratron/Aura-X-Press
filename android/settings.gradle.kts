@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()          // WhatsApp OTP Android SDK is published here
     }
 }
-rootProject.name = "EduWand"
+rootProject.name = "Aura-X-Press"
 include(":app")
