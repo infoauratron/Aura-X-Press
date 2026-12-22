@@ -1,0 +1,139 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugManifestForPackage
+> Task :app:checkDebugDuplicateClasses
+> Task :app:processDebugResources
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeExtDexDebug
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797968436669.json
+
+BUILD SUCCESSFUL in 33s
+35 actionable tasks: 35 executed
+
+===== WhatsApp OTP SDK: /home/runner/.gradle/caches/modules-2/files-2.1/com.whatsapp.otp/whatsapp-otp-android-sdk/1.0.0/f6a3b5c3292f3c47c098f793fd8ea90d033da90c/whatsapp-otp-android-sdk-1.0.0.aar
+Compiled from "BuildConfig.java"
+public final class com.whatsapp.otp.android.sdk.BuildConfig {
+  public static final boolean DEBUG;
+  public static final java.lang.String LIBRARY_PACKAGE_NAME;
+  public static final java.lang.String BUILD_TYPE;
+  public com.whatsapp.otp.android.sdk.BuildConfig();
+}
+Compiled from "WhatsAppOtpHandler.java"
+public class com.whatsapp.otp.android.sdk.WhatsAppOtpHandler {
+  public com.whatsapp.otp.android.sdk.WhatsAppOtpHandler();
+  public com.whatsapp.otp.android.sdk.WhatsAppOtpHandler(boolean);
+  public com.whatsapp.otp.android.sdk.WhatsAppOtpHandler(com.whatsapp.otp.android.sdk.WhatsAppOtpIntentBuilder);
+  public java.util.UUID sendOtpIntentToWhatsApp(android.content.Context);
+  public java.util.UUID sendOtpIntentToWhatsApp(java.util.UUID, android.content.Context);
+  public android.content.Intent sendOtpIntentToWhatsApp(java.util.UUID, android.content.Context, com.whatsapp.otp.android.sdk.enums.WhatsAppClientType);
+  public boolean isWhatsAppOtpHandshakeSupported(android.content.Context);
+  public boolean isWhatsAppOtpHandshakeSupported(android.content.Context, com.whatsapp.otp.android.sdk.enums.WhatsAppClientType);
+  public boolean isWhatsAppInstalled(android.content.Context);
+  public boolean isWhatsAppInstalled(android.content.Context, com.whatsapp.otp.android.sdk.enums.WhatsAppClientType);
+}
+Compiled from "WhatsAppOtpIncomingIntentHandler.java"
+public class com.whatsapp.otp.android.sdk.WhatsAppOtpIncomingIntentHandler {
+  public com.whatsapp.otp.android.sdk.WhatsAppOtpIncomingIntentHandler();
+  public void processOtpCode(android.content.Intent, java.lang.String, java.util.function.Consumer<java.lang.String>, java.util.function.BiConsumer<com.whatsapp.otp.android.sdk.enums.WhatsAppOtpError, java.lang.Exception>);
+  public java.lang.String getOtpCodeFromWhatsAppIntent(android.content.Intent, java.lang.String);
+  public java.lang.String getHandshakeIdFromWhatsAppIntent(android.content.Intent);
+  public boolean isValidHandshakeId(java.lang.String);
+  public void processOtpDebugSignals(android.content.Intent, java.util.function.Consumer<com.whatsapp.otp.android.sdk.data.DebugSignal>, java.util.function.BiConsumer<com.whatsapp.otp.android.sdk.enums.WhatsAppOtpError, java.lang.Exception>);
+  public com.whatsapp.otp.android.sdk.data.DebugSignal getDebugSignalFromWhatsAppIntent(android.content.Intent);
+  public boolean isIntentFromWhatsApp(android.content.Intent, java.lang.String);
+}
+Compiled from "WhatsAppOtpIntentBuilder.java"
+public class com.whatsapp.otp.android.sdk.WhatsAppOtpIntentBuilder {
+  public static final java.lang.String CALLER_INFO;
+  public static final java.lang.String SDK_VERSION;
+  public static final java.lang.String DEFAULT_VERSION;
+  public com.whatsapp.otp.android.sdk.WhatsAppOtpIntentBuilder();
+  public com.whatsapp.otp.android.sdk.WhatsAppOtpIntentBuilder(boolean);
+  public synchronized android.content.Intent create(android.content.Context, com.whatsapp.otp.android.sdk.enums.WhatsAppClientType);
+}
+Compiled from "WhatsAppOtpUtils.java"
+public class com.whatsapp.otp.android.sdk.WhatsAppOtpUtils {
+  public com.whatsapp.otp.android.sdk.WhatsAppOtpUtils();
+  public void enableComponent(android.content.Context, java.lang.Class<?>);
+  public void disableComponent(android.content.Context, java.lang.Class<?>);
+}
+Compiled from "DebugSignal.java"
+public class com.whatsapp.otp.android.sdk.data.DebugSignal {
+  public final java.lang.String otpErrorIdentifier;
+  public final java.lang.String otpErrorMessage;
+  public com.whatsapp.otp.android.sdk.data.DebugSignal(java.lang.String, java.lang.String);
+}
+Compiled from "WhatsAppClientType.java"
+public final class com.whatsapp.otp.android.sdk.enums.WhatsAppClientType extends java.lang.Enum<com.whatsapp.otp.android.sdk.enums.WhatsAppClientType> {
+  public static final com.whatsapp.otp.android.sdk.enums.WhatsAppClientType CONSUMER;
+  public static final com.whatsapp.otp.android.sdk.enums.WhatsAppClientType BUSINESS;
+  public static com.whatsapp.otp.android.sdk.enums.WhatsAppClientType[] values();
+  public static com.whatsapp.otp.android.sdk.enums.WhatsAppClientType valueOf(java.lang.String);
+  public java.lang.String getPackageName();
+}
+Compiled from "WhatsAppOtpError.java"
+public final class com.whatsapp.otp.android.sdk.enums.WhatsAppOtpError extends java.lang.Enum<com.whatsapp.otp.android.sdk.enums.WhatsAppOtpError> {
+  public static final com.whatsapp.otp.android.sdk.enums.WhatsAppOtpError INTENT_IS_NOT_FROM_WHATSAPP;
+  public static final com.whatsapp.otp.android.sdk.enums.WhatsAppOtpError OTP_CODE_NOT_RECEIVED;
+  public static final com.whatsapp.otp.android.sdk.enums.WhatsAppOtpError HANDSHAKE_ID_MISSING;
+  public static final com.whatsapp.otp.android.sdk.enums.WhatsAppOtpError HANDSHAKE_ID_INVALID_FORMAT;
+  public static final com.whatsapp.otp.android.sdk.enums.WhatsAppOtpError HANDSHAKE_ID_MISMATCH;
+  public static final com.whatsapp.otp.android.sdk.enums.WhatsAppOtpError GENERIC_EXCEPTION;
+  public static com.whatsapp.otp.android.sdk.enums.WhatsAppOtpError[] values();
+  public static com.whatsapp.otp.android.sdk.enums.WhatsAppOtpError valueOf(java.lang.String);
+}
+Compiled from "HandshakeIdInvalidFormatException.java"
+public class com.whatsapp.otp.android.sdk.exceptions.HandshakeIdInvalidFormatException extends com.whatsapp.otp.android.sdk.exceptions.InvalidWhatsAppOtpIntentException {
+  public com.whatsapp.otp.android.sdk.exceptions.HandshakeIdInvalidFormatException();
+}
+Compiled from "HandshakeIdMismatchException.java"
+public class com.whatsapp.otp.android.sdk.exceptions.HandshakeIdMismatchException extends com.whatsapp.otp.android.sdk.exceptions.InvalidWhatsAppOtpIntentException {
+  public com.whatsapp.otp.android.sdk.exceptions.HandshakeIdMismatchException();
+}
+Compiled from "HandshakeIdMissingException.java"
+public class com.whatsapp.otp.android.sdk.exceptions.HandshakeIdMissingException extends com.whatsapp.otp.android.sdk.exceptions.InvalidWhatsAppOtpIntentException {
+  public com.whatsapp.otp.android.sdk.exceptions.HandshakeIdMissingException();
+}
+Compiled from "InvalidWhatsAppOtpIntentException.java"
+public class com.whatsapp.otp.android.sdk.exceptions.InvalidWhatsAppOtpIntentException extends java.lang.RuntimeException {
+  public com.whatsapp.otp.android.sdk.exceptions.InvalidWhatsAppOtpIntentException(java.lang.String);
+}
